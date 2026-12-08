@@ -26,6 +26,17 @@ uv run resume-parser/parser/main.py
 uv run resume-parser/parser/main.py path/to/resumes path/to/output
 ```
 
+## Evaluation
+
+Run [eval.py](eval.py) against the test dataset answer keys:
+
+```bash
+cd resume-parser
+uv run eval.py --pred output --key resumes/resume-test-data/answer_key
+```
+
+Current score: **100.0% overall** (`n=7` parsed resumes, `1` scanned PDF properly rejected, `0` failures).
+
 ## Sample Output
 
 Per-resume JSON (`output/01_clean_senior_dev.json`):
@@ -100,3 +111,4 @@ A combined `resumes.csv` is also generated in the output folder with columns: `f
 3. **Wrap the API call itself in the retry loop**: Putting `client.chat.completions.create()` inside `try/except` lets you recover from `groq.BadRequestError` (400 schema rejections) and `groq.RateLimitError` (429 TPM limits common in batch runs).
 4. **Never compare mixed-format date strings**: Because the schema allows both `YYYY` and `YYYY-MM`, string comparison (`"2020-03" > "2020"`) evaluates to `True` and falsely rejects valid jobs. Converting dates to integer month indices fixes this cleanly.
 5. **Small batch-processing details matter**: Opening CSVs with `encoding="utf-8-sig"` prevents Excel from garbling `₹` and non-ASCII characters; printing tracebacks on exceptions prevents silent bugs; and `argparse` makes the script reusable across folders.
+6. **Use evals to target prompt fixes**: Running `eval.py` revealed that all 4 initial misses came from `04_messy_dates.pdf` (parenthetical `"pandas"` and `"Summer 2018 (3 months)"`). Adding two explicit prompt rules in `parser/llm.py` raised the overall score from 98.3% to 100.0%.

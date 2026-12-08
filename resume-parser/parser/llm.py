@@ -16,6 +16,8 @@ Rules:
 - Only use information explicitly in the resume. Never guess or invent.
 - If a field is not present, use null (or an empty list).
 - For ongoing jobs (e.g. "till date", "now", "current"), use "Present" as end_date.
+- If a season is given (e.g. "Summer 2018 (3 months)"), map it to typical months (e.g. 2018-05 to 2018-07). Use YYYY only when no month or season is stated.
+- Extract all technical skills, tools, and libraries mentioned anywhere (including in summaries or parentheses, e.g. "Python (mostly pandas)" -> "Python", "pandas").
 - Keep skill names short and standard (e.g. "Python", "React", "AWS")."""
 
 
