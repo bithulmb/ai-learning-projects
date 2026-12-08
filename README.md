@@ -7,6 +7,7 @@ A collection of hands-on AI/LLM projects built with Python and the Groq API.
 | Project | Description | Docs |
 | --- | --- | --- |
 | **Terminal Chatbot** | Streaming terminal chatbot with personas, slash commands (`/clear`, `/save`, `/load`, `/model`), token/speed metrics, and rolling conversation summarization. | [chatbot/README.md](chatbot/README.md) |
+| **Resume Parser** | Batch PDF resume parser using Groq JSON Schema outputs, Pydantic validation, grounding checks, retry/rate-limit handling, overlap-aware experience calculation, and JSON/CSV export. | [resume-parser/README.md](resume-parser/README.md) |
 
 ## Setup
 
@@ -38,6 +39,9 @@ A collection of hands-on AI/LLM projects built with Python and the Groq API.
 ai-projects/
 ├── chatbot/
 │   ├── chatbot.py      # Terminal chatbot with memory, personas, and model switching
+│   └── README.md       # Project-specific documentation
+├── resume-parser/
+│   ├── parser/         # PDF extraction, Pydantic schema, Groq LLM + grounding/retries, batch CLI
 │   └── README.md       # Project-specific documentation
 ├── pyproject.toml      # Project dependencies and Python version
 └── README.md           # Repository overview
